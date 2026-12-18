@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "apify-schema-org-business-lead-extractor": {
+      "url": "https://mcp.apify.com/?actors=maor-data-labs/schema-org-business-lead-extractor",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "apify-schema-org-business-lead-extractor-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "maor-data-labs/schema-org-business-lead-extractor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
