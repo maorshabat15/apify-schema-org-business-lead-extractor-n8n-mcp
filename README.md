@@ -4,6 +4,40 @@
 
 Turn company websites into structured B2B leads: phone, email, address, geo, opening hours, social profiles and ratings from public schema.org JSON-LD, discovered via sitemap.xml.
 
+<!-- why:start -->
+## What buyers complain about in lead tools, and what this Actor does
+
+| What buyers complain about | What happens here |
+|---|---|
+| Emails and phones that turn out missing or wrong | Returns only what the business publishes on its own site, with `sourceUrl` on every row. A missing email stays missing; nothing is guessed. |
+| Runs that come back empty | Sites that share the run get a fair part of `maxItems`, and what one site does not use goes to the others. A site without structured data returns no row, and a site that fails is named in the log. Test your own list with a small `maxItems` first. |
+| Bills that surprise | You pay per result, and `maxItems` caps the run before it starts. |
+
+**What it does not do:** It is not a Google Maps scraper: it needs a list of websites, and it covers only sites that publish schema.org data.
+
+### Copy and paste: Claude (MCP)
+
+```bash
+claude mcp add --transport http apify "https://mcp.apify.com/?actors=maor-data-labs/schema-org-business-lead-extractor" --header "Authorization: Bearer YOUR_APIFY_TOKEN"
+```
+
+Then ask: *"Run maor-data-labs/schema-org-business-lead-extractor on these company websites and give me a table."*
+
+### Copy and paste: n8n
+
+HTTP Request node, method `POST`, header `Authorization: Bearer YOUR_APIFY_TOKEN`, JSON body = the Actor input:
+
+```text
+https://api.apify.com/v2/acts/maor-data-labs~schema-org-business-lead-extractor/run-sync-get-dataset-items
+```
+
+Ready workflow file: [n8n-workflow.json](https://github.com/maorshabat15/apify-schema-org-business-lead-extractor-n8n-mcp/blob/main/n8n-workflow.json)
+
+### Free sample: 25 rows from your own target
+
+[Ask for a free sample](https://github.com/maorshabat15/apify-schema-org-business-lead-extractor-n8n-mcp/issues/new?title=Free+25-row+sample&body=Target%3A%20) with the public site or search term you care about. You get up to 25 live rows as CSV. The request is public, so leave out private details.
+<!-- why:end -->
+
 This repository holds ready-made integrations for the Apify Actor
 [`maor-data-labs/schema-org-business-lead-extractor`](https://apify.com/maor-data-labs/schema-org-business-lead-extractor), so you can push its data into **n8n, Make (Integromat), Clay, Google
 Sheets, Zapier** or any **AI agent over MCP** without writing a scraper.
@@ -113,7 +147,7 @@ to new columns.
 
 ## Pricing
 
-Pay per result: **$2.00 per 1,000 results**, and you only pay for data you get. See current pricing on the [Actor page](https://apify.com/maor-data-labs/schema-org-business-lead-extractor).
+Pay per result: **$4.00 per 1,000 results**, and you only pay for data you get. See current pricing on the [Actor page](https://apify.com/maor-data-labs/schema-org-business-lead-extractor).
 
 ## FAQ
 
